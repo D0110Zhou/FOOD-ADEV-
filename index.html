@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#180c0c">
+<title>FOOD 仇者聯盟 ASSEMBLE｜12/24 薑母鴨聚餐任務</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0707;--card:#180c0c;--red:#b91c1c;--deep:#6b0f0f;--gold:#fbbf24;--bright:#fde047;--cream:#fef3c7;--white:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#3a0d0d 0%,transparent 60%),radial-gradient(#261212 1px,transparent 1px),var(--bg);background-size:100% 100%,16px 16px;color:var(--cream);font-family:'Noto Sans TC',sans-serif;min-height:100vh}
+.app{width:min(100% - 24px,620px);margin:auto;padding:22px 0 54px;display:grid;gap:20px}
+.card{background:var(--card);border:3px solid var(--gold);border-radius:16px;padding:18px 16px;box-shadow:6px 6px 0 var(--deep),0 10px 25px #0009;overflow:hidden}
+.hero{text-align:center;background:repeating-conic-gradient(from 0deg at 50% 48%,#520a0a 0deg 10deg,#320505 10deg 20deg)}
+.eyebrow{font-family:Bangers,cursive;letter-spacing:3px;color:var(--gold);font-size:1.2rem}
+h1{font-family:Bangers,cursive;font-size:clamp(2.8rem,12vw,4.4rem);line-height:.95;color:var(--bright);letter-spacing:3px;text-shadow:3px 3px #000,-2px -2px #000,5px 6px var(--red);margin:10px 0}
+h2{font-size:1.3rem;margin:0 0 12px;color:var(--bright)}
+.subtitle{font-weight:900;font-size:1.5rem;color:#fff;text-shadow:3px 3px #000;margin:8px}
+.ribbon{display:inline-block;background:var(--gold);color:#160707;font-family:Bangers,cursive;font-size:1.5rem;letter-spacing:4px;padding:4px 26px;border:3px solid #000;transform:skew(-8deg)}
+.info{background:#0e0707ed;border:2px solid var(--gold);border-radius:12px;padding:12px;text-align:left;margin-top:18px;line-height:1.8}
+.tag{display:inline-block;border:1px solid var(--gold);border-radius:30px;padding:2px 9px;color:var(--gold);font-size:.78rem;margin:3px}
+.section-title{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:2px dashed #fbbf2455;padding-bottom:9px;margin-bottom:14px;color:var(--gold);font-family:Bangers,'Noto Sans TC',sans-serif;letter-spacing:1px}
+input,textarea{font:inherit}
+label{display:block;font-weight:900;color:var(--gold);margin:12px 0 6px}
+input[type=text],textarea{width:100%;background:#0b0404;color:#fff;border:2px solid var(--gold);border-radius:8px;padding:12px;outline:none}
+input:focus,textarea:focus{box-shadow:0 0 0 3px #fbbf2444}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+button{font:inherit;cursor:pointer}
+.choice,.chip{background:#241010;color:var(--cream);border:2px solid #5c2828;border-radius:8px;padding:10px 7px;font-weight:900}
+.choice.active,.chip.selected{background:var(--red);color:#fff;border-color:var(--bright);box-shadow:3px 3px #000}
+.chip{padding:9px 12px;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.group-title{color:var(--gold);font-weight:900;margin:14px 0 8px}
+.primary{width:100%;border:2px solid var(--gold);border-radius:10px;padding:13px;background:linear-gradient(#dc2626,#991b1b);color:#fff;font-weight:900;font-size:1.05rem;box-shadow:4px 4px #000}
+.submit{background:linear-gradient(#fde047,#f59e0b);color:#160707;border:3px solid #000;box-shadow:5px 5px var(--red);font-size:1.12rem;padding:15px}
+.gold-result{background:#0b0404;border:2px solid var(--gold);border-radius:10px;padding:16px;text-align:center;font-size:1.25rem;font-weight:900;color:#8c7355;margin:12px 0}
+.gold-result.revealed{color:var(--bright);text-shadow:0 0 12px #fbbf2480}
+.preview{background:#090303;border:1.5px dashed var(--gold);border-radius:10px;padding:12px;margin-top:14px}
+.preview textarea{border:0;min-height:105px;resize:vertical;padding:4px;background:transparent}
+.muted{color:#c9ad8a;font-size:.86rem}
+.status{min-height:1.5em;margin-top:10px;font-weight:700}
+.status.ok{color:#86efac}.status.err{color:#fca5a5}
+table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:540px}
+th,td{border-bottom:1px solid #684b29;padding:9px 8px;text-align:left;vertical-align:top}
+th{color:var(--gold);background:#241010;position:sticky;top:0}
+.table-wrap{overflow:auto;border:1px solid #684b29;border-radius:9px}
+.count{color:var(--gold);font-weight:900}
+.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,100px);opacity:0;background:var(--bright);color:#160707;border:2px solid #000;border-radius:30px;padding:10px 18px;font-weight:900;transition:.25s;z-index:5}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes steam{50%{transform:translateY(-6px);opacity:.45}}
+.steam{display:inline-block;animation:steam 2s infinite}
+@media(max-width:390px){.card{padding:15px 12px}.options{gap:5px}.choice{font-size:.82rem}}
+</style>
+</head>
+<body>
+<main class="app">
+<section class="card hero">
+  <div class="eyebrow">WINTER HOTPOT CLUB · ★ FOOD ★</div>
+  <h1>FOOD</h1><div class="subtitle">仇者聯盟</div><div class="ribbon">ASSEMBLE</div>
+  <div style="font-size:2.5rem;margin:12px"><span class="steam">♨️</span> 🍲 🦆</div>
+  <div class="info"><strong style="color:var(--bright)">🗓️ 12/24 20:00</strong><br>📍 湖口帝王食補（新豐店）<br><span class="tag">Cash Only</span><span class="tag">Parking</span></div>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>02 / HERO FORTUNE</span><span class="tag">抽稱號</span></div>
+  <h2>今日進補戰力抽籤</h2><p class="muted">開鍋前，先抽出你的今晚英雄稱號！</p>
+  <div class="gold-result" id="heroTitle">英雄稱號等你揭曉</div>
+  <button class="primary" id="drawBtn" type="button">⚡ 抽出我的英雄稱號</button>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>03 / RSVP</span><span class="tag">報名資料</span></div>
+  <h2>今晚出席嗎？</h2>
+  <form id="rsvpForm">
+    <label for="name">🦸 你的名字（作為更新報名的識別）</label>
+    <input id="name" name="name" type="text" maxlength="40" placeholder="請輸入姓名" required>
+    <label>🎯 出席狀態</label>
+    <div class="options" id="attendance">
+      <button type="button" class="choice active" data-value="準時報到">✓ 準時報到</button>
+      <button type="button" class="choice" data-value="晚點到">🕒 晚點到</button>
+      <button type="button" class="choice" data-value="殘念缺席">✕ 殘念缺席</button>
+    </div>
+    <label>🔥 主鍋 MAIN POTS（可複選）</label>
+    <div class="chips" id="pots">
+      <button type="button" class="chip" data-value="薑母鴨">薑母鴨</button>
+      <button type="button" class="chip" data-value="胡椒豬肚雞">胡椒豬肚雞</button>
+      <button type="button" class="chip" data-value="松露雞">松露雞</button>
+      <button type="button" class="chip" data-value="烏蔘雞">烏蔘雞</button>
+      <button type="button" class="chip" data-value="一品紅燒羊">一品紅燒羊</button>
+    </div>
+    <label>🥢 招牌配菜 SIGNATURE SIDES（可複選）</label>
+    <div class="chips" id="sides">
+      <button type="button" class="chip" data-value="黃金麵線">黃金麵線</button>
+      <button type="button" class="chip" data-value="帝王筒">帝王筒</button>
+      <button type="button" class="chip" data-value="小丸子">小丸子</button>
+      <button type="button" class="chip" data-value="麻油炸彈">麻油炸彈</button>
+      <button type="button" class="chip" data-value="太平燕餃">太平燕餃</button>
+      <button type="button" class="chip" data-value="三杯中卷">三杯中卷</button>
+    </div>
+    <label for="customDish">✨ 自訂加菜</label>
+    <input id="customDish" type="text" maxlength="120" placeholder="例如：高麗菜、米血糕">
+    <div class="preview"><strong style="color:var(--gold)">💬 LINE 群組接龍內容預覽</strong><textarea id="preview" readonly></textarea><button class="choice" type="button" id="copyBtn">📋 複製 LINE 回覆</button></div>
+    <p class="muted">同姓名再次送出會更新原本紀錄；請勿使用他人姓名。名單設定為公開，送出後其他人可看到姓名、出席狀態及選菜。</p>
+    <button class="primary submit" id="submitBtn" type="submit" style="margin-top:12px">🚀 送出／更新報名</button>
+    <div class="status" id="formStatus" role="status" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="section-title"><span>04 / PUBLIC ROSTER</span><span class="count" id="rosterCount">0 人</span></div>
+  <h2>英雄集結名單</h2><p class="muted">此名單公開給所有持有網頁網址的人查看。資料更新可能需要幾秒鐘。</p>
+  <button class="choice" id="refreshBtn" type="button">↻ 更新名單</button>
+  <div class="table-wrap" style="margin-top:12px">
+    <table><thead><tr><th>姓名</th><th>英雄稱號</th><th>出席狀態</th><th>想吃的菜</th><th>更新時間</th></tr></thead><tbody id="rosterBody"><tr><td colspan="5">正在載入名單…</td></tr></tbody></table>
+  </div>
+  <div class="status" id="rosterStatus"></div>
+</section>
+<footer class="muted" style="text-align:center">FOOD 仇者聯盟 ASSEMBLE · Let's eat together!</footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/*
+ * 部署前設定：
+ * 將下方 GAS_URL 替換成 Google Apps Script 網頁應用程式部署網址。
+ * 網址通常以 /exec 結尾。不要將試算表私密編輯連結放在這裡。
+ */
+const GAS_URL = "請在此貼上_Google_Apps_Script_部署網址";
+
+const heroTitles = ["薑母鴨終結者","湯頭守護神","麻油炸彈狂人","火鍋滅霸","黃金麵線收割機","冬令進補鋼鐵人","帝王筒首席指揮官","全場加湯永動機","鴨肉串連擊大師","寒流抗凍美國隊長"];
+const state = {heroTitle:"", attendance:"準時報到", pots:[], sides:[]};
+const $ = id => document.getElementById(id);
+const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+
+function messageText(){
+  const name = $("name").value.trim() || "（未填寫名字）";
+  const foods = [...state.pots,...state.sides];
+  if ($("customDish").value.trim()) foods.push($("customDish").value.trim());
+  return ["🔥【FOOD 仇者聯盟 ASSEMBLE】12/24 進補報到！",
+    `🦸 英雄：${name}【${state.heroTitle || "尚未抽籤（神祕戰力）"}】`,
+    `📌 狀態：${state.attendance}`,
+    `🍲 想吃：${foods.length ? foods.join("、") : "交給大家決定！"}`].join("\n");
+}
+function updatePreview(){ $("preview").value = messageText(); }
+function toast(msg){ $("toast").textContent=msg; $("toast").classList.add("show"); setTimeout(()=>$("toast").classList.remove("show"),2600); }
+
+$("drawBtn").addEventListener("click",()=>{
+  const btn=$("drawBtn"); btn.disabled=true; btn.textContent="🎲 戰力偵測中…";
+  let n=0; const timer=setInterval(()=>{
+    $("heroTitle").textContent=heroTitles[Math.floor(Math.random()*heroTitles.length)]; n++;
+    if(n>=14){clearInterval(timer);state.heroTitle=$("heroTitle").textContent;$("heroTitle").textContent=`⚡ ${state.heroTitle} ⚡`;$("heroTitle").classList.add("revealed");btn.disabled=false;btn.textContent="🔄 再抽一次英雄稱號";updatePreview();}
+  },75);
+});
+$("attendance").addEventListener("click",e=>{
+  const b=e.target.closest("[data-value]"); if(!b)return;
+  state.attendance=b.dataset.value;
+  $("attendance").querySelectorAll(".choice").forEach(x=>x.classList.toggle("active",x===b)); updatePreview();
+});
+function setupChips(id,target){
+  $(id).addEventListener("click",e=>{
+    const b=e.target.closest(".chip");if(!b)return;
+    b.classList.toggle("selected");
+    target.splice(0,target.length,...[...$(id).querySelectorAll(".chip.selected")].map(x=>x.dataset.value));
+    updatePreview();
+  });
+}
+setupChips("pots",state.pots); setupChips("sides",state.sides);
+$("name").addEventListener("input",updatePreview); $("customDish").addEventListener("input",updatePreview);
+
+$("copyBtn").addEventListener("click",async()=>{
+  updatePreview();
+  try{await navigator.clipboard.writeText($("preview").value);toast("✅ 已複製！快貼到 LINE 群組");}
+  catch(e){$("preview").focus();$("preview").select();toast("📋 已選取文字，請手動複製");}
+});
+
+function configured(){
+  return GAS_URL.startsWith("https://script.google.com/macros/s/") && GAS_URL.endsWith("/exec");
+}
+function jsonp(params){
+  return new Promise((resolve,reject)=>{
+    const cb="gas_cb_"+Date.now()+"_"+Math.floor(Math.random()*100000);
+    const script=document.createElement("script");
+    const timer=setTimeout(()=>{cleanup();reject(new Error("連線逾時，請確認 Apps Script 部署及存取權限。"));},12000);
+    function cleanup(){clearTimeout(timer);delete window[cb];script.remove();}
+    window[cb]=data=>{cleanup();resolve(data);};
+    script.onerror=()=>{cleanup();reject(new Error("無法讀取資料，請確認 GAS 網址與部署權限。"));};
+    const url=new URL(GAS_URL); Object.entries({...params,callback:cb}).forEach(([k,v])=>url.searchParams.set(k,v));
+    script.src=url.toString();document.head.appendChild(script);
+  });
+}
+function loadRoster(){
+  if(!configured()){ $("rosterBody").innerHTML='<tr><td colspan="5">尚未設定 Google Apps Script 網址。</td></tr>'; $("rosterStatus").textContent="請先完成下方部署步驟，再填入 GAS_URL。";return Promise.resolve();}
+  $("rosterStatus").textContent="正在更新…";
+  return jsonp({action:"list"}).then(data=>{
+    if(!data.ok)throw new Error(data.error||"讀取失敗");
+    const rows=data.records||[];
+    $("rosterCount").textContent=`${rows.length} 人`;
+    $("rosterBody").innerHTML=rows.length?rows.map(r=>`<tr><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.heroTitle||"—")}</td><td>${escapeHtml(r.attendance)}</td><td>${escapeHtml(r.foods||"—")}</td><td>${escapeHtml(r.updatedAt||"")}</td></tr>`).join(""):'<tr><td colspan="5">目前還沒有人報名，快來當第一位英雄！</td></tr>';
+    $("rosterStatus").textContent="名單已更新。";
+  }).catch(err=>{$("rosterStatus").textContent=err.message;});
+}
+$("refreshBtn").addEventListener("click",loadRoster);
+
+$("rsvpForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("name").value.trim();
+  if(!name){$("name").focus();return;}
+  if(!configured()){ $("formStatus").className="status err";$("formStatus").textContent="尚未設定 GAS_URL，請先完成部署步驟。";return;}
+  const btn=$("submitBtn");btn.disabled=true;btn.textContent="⏳ 正在送出…";
+  $("formStatus").className="status";$("formStatus").textContent="資料送出中，請稍候…";
+  const payload={
+    name,heroTitle:state.heroTitle,attendance:state.attendance,
+    pots:state.pots.join("、"),sides:state.sides.join("、"),
+    customDish:$("customDish").value.trim(),
+    foods:[...state.pots,...state.sides,$("customDish").value.trim()].filter(Boolean).join("、")
+  };
+  // HTML form POST works cross-origin without requiring browser CORS permission.
+  const iframe=document.createElement("iframe");iframe.name="gas_submit_frame";iframe.style.display="none";iframe.setAttribute("title","submit frame");
+  document.body.appendChild(iframe);
+  const form=document.createElement("form");form.method="POST";form.action=GAS_URL;form.target=iframe.name;form.style.display="none";
+  Object.entries(payload).forEach(([key,value])=>{const input=document.createElement("input");input.name=key;input.value=value;form.appendChild(input);});
+  document.body.appendChild(form);
+  form.submit();form.remove();
+  // POST is cross-origin; verify completion by re-reading the public list.
+  let attempts=0;
+  const verify=setInterval(async()=>{
+    attempts++;
+    try{
+      const data=await jsonp({action:"list"});
+      const found=(data.records||[]).find(r=>String(r.name).trim().toLocaleLowerCase()===name.toLocaleLowerCase());
+      if(found && found.attendance===payload.attendance && found.foods===payload.foods && found.heroTitle===payload.heroTitle){
+        clearInterval(verify);iframe.remove();btn.disabled=false;btn.textContent="🚀 送出／更新報名";
+        $("formStatus").className="status ok";$("formStatus").textContent="✅ 報名資料已確認寫入！同姓名資料已更新。";loadRoster();toast("🎉 英雄集結成功！");
+      }else if(attempts>=8){clearInterval(verify);iframe.remove();btn.disabled=false;btn.textContent="🚀 送出／更新報名";$("formStatus").className="status err";$("formStatus").textContent="尚未確認資料寫入。請檢查 GAS 部署權限、工作表名稱與網路後重試。";}
+    }catch(err){
+      if(attempts>=8){clearInterval(verify);iframe.remove();btn.disabled=false;btn.textContent="🚀 送出／更新報名";$("formStatus").className="status err";$("formStatus").textContent=err.message;}
+    }
+  },1800);
+});
+updatePreview();loadRoster();
+</script>
+</body>
+</html>
